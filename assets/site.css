@@ -1,0 +1,17 @@
+@font-face { font-family: 'Red Hat Display'; src: url('RedHatDisplay-VF.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; padding: 48px 24px; font: 600 18px/1.5 'Red Hat Display', system-ui, sans-serif; color: #FFF; background: radial-gradient(900px 620px at 0 0, rgba(112, 60, 255, .5), transparent), radial-gradient(900px 700px at 100% 20%, rgba(38, 92, 255, .38), transparent), radial-gradient(800px 500px at 65% 105%, rgba(255, 122, 26, .28), transparent), #07060F; background-attachment: fixed; }
+main, footer { max-width: 1040px; margin: 0 auto; }
+h1 { font-size: clamp(38px, 7vw, 60px); font-weight: 900; line-height: 1.05; letter-spacing: -.04em; color: #FFA24C; }
+.lead { max-width: 34em; margin: 12px 0 32px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; padding: 0; list-style: none; }
+.cards li { display: flex; flex-direction: column; padding: 26px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 22px; background: rgba(24, 19, 56, .78); }
+h2 { font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.cards p { margin: 8px 0 20px; }
+.cards a { align-self: flex-start; margin-top: auto; padding: 10px 18px; border-radius: 12px; background: #FFA24C; color: #1D0E00; font-weight: 800; text-decoration: none; }
+.go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.cards .plain { background: none; box-shadow: inset 0 0 0 1px #FFA24C; color: #FFC794; }
+a { color: #FFC794; }
+a:focus-visible { outline: 3px solid #FFF; outline-offset: 3px; }
+footer { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .2); color: #D6D2EE; font-size: 16px; }
+footer strong { color: #FFF; font-size: 19px; }
