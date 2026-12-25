@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://dhruvarajagopal.goatcounter.com; font-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Every hour beyond the contract, on record.">
+<title>Scope Ledger</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="ui.js"></script>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-message" id="top-message" role="alert" hidden>
+    <p id="top-message-text"></p>
+    <button type="button" class="button" id="top-message-export" hidden>Export a backup</button>
+  </div>
+
+  <div class="top-message" id="save-problem" role="alert" hidden>
+    <p id="save-problem-text"></p>
+    <button type="button" class="button" id="save-problem-reload" hidden>Reload the latest</button>
+    <button type="button" class="button" id="save-problem-export">Export a backup</button>
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <img src="img/logo.svg" width="68" height="68" alt="">
+      <div>
+        <h1 class="app-name" id="app-name">Scope Ledger</h1>
+        <p class="tagline">Every hour beyond the contract, on record.</p>
+      </div>
+    </div>
+    <div class="companies" id="companies" hidden>
+      <div class="company" id="company-client"></div>
+      <div class="company-divider" aria-hidden="true"></div>
+      <div class="company" id="company-provider"></div>
+      <button type="button" class="button button-small" id="open-logos">Change logos</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Main" hidden>
+    <a href="#/activities" id="tab-activities">Activities</a>
+    <a href="#/review" id="tab-review" hidden>Review</a>
+    <a href="#/contract" id="tab-contract">Contract</a>
+    <a href="#/reports" id="tab-reports">Reports</a>
+    <a href="#/data" id="tab-data">Data</a>
+    <p class="demo-note" id="demo-note" hidden><span class="demo-dot" aria-hidden="true"></span><span id="demo-note-text">Demo</span> <button type="button" class="link-button" id="leave-demo">Leave the demo</button></p>
+  </nav>
+
+  <main class="main" id="main">
+
+    <section class="screen start" id="screen-start" aria-labelledby="start-heading" hidden>
+      <div class="start-text">
+        <h2 class="visually-hidden" id="start-heading" tabindex="-1">What Scope Ledger does</h2>
+        <p class="start-sentence" id="start-sentence"></p>
+        <div class="start-unreadable" id="start-unreadable" role="alert" hidden>
+          <p id="start-unreadable-text"></p>
+          <p><button type="button" class="button button-primary" id="start-save-copy">Save a copy</button></p>
+          <p id="start-copy-saved" hidden></p>
+        </div>
+        <p class="start-blocked" id="start-blocked" hidden></p>
+        <div class="start-open" id="start-open" hidden>
+          <p><button type="button" class="button button-primary" id="start-open-button">Open my ledger</button></p>
+          <p class="quiet" id="start-open-name"></p>
+        </div>
+        <p class="storage-line" id="start-storage-line"></p>
+        <p class="flash" id="start-flash" role="status" hidden></p>
+        <div class="start-buttons">
+          <button type="button" class="button button-primary" id="start-demo">Look around with demo data</button>
+          <button type="button" class="button button-outline" id="start-video" aria-haspopup="dialog">Watch the 45-second demo</button>
+          <button type="button" class="button button-outline" id="start-new">Start my own ledger</button>
+          <button type="button" class="button button-outline" id="start-open-file">Open a file from a colleague</button>
+          <input type="file" id="start-file-input" accept=".json,application/json" aria-label="File from a colleague" hidden>
+        </div>
+
+        <section class="start-file" id="start-file" aria-labelledby="start-file-heading" hidden>
+          <h2 id="start-file-heading" tabindex="-1">Open a file from a colleague</h2>
+          <p class="quiet" id="start-file-name"></p>
+          <p id="start-file-about"></p>
+          <p class="field-problem" id="start-file-problem" role="alert" hidden></p>
+          <div class="start-file-new" id="start-file-new" hidden>
+            <p><button type="button" class="button button-primary" id="start-file-open">Open this ledger</button></p>
+          </div>
+          <div class="start-file-saved" id="start-file-saved" hidden>
+            <p id="start-file-saved-text"></p>
+            <div id="start-file-same" hidden>
+              <p id="start-file-check-text"></p>
+              <p><button type="button" class="button button-primary" id="start-file-check">Check before you add it to my ledger</button></p>
+            </div>
+            <p id="start-file-other" hidden></p>
+            <p id="start-file-replace-text"></p>
+            <p><button type="button" class="button button-outline" id="start-file-export">Export a backup of my ledger</button></p>
+            <p class="check-field"><input type="checkbox" id="start-file-yes"> <label for="start-file-yes">Yes, replace my ledger with this file</label></p>
+            <p><button type="button" class="button button-outline" id="start-file-replace">Replace my ledger with this file</button></p>
+          </div>
+          <p><button type="button" class="link-button" id="start-file-cancel">Cancel</button></p>
+        </section>
+      </div>
+      <div class="start-example" id="start-example">
+        <table class="ledger-page">
+          <caption id="start-example-caption"></caption>
+          <thead>
+            <tr>
+              <th scope="col" class="lp-date" id="start-example-date"></th>
+              <th scope="col" id="start-example-work"></th>
+              <th scope="col" class="lp-in" id="start-example-in"></th>
+              <th scope="col" class="lp-out" id="start-example-out"></th>
+            </tr>
+          </thead>
+          <tbody id="start-example-rows"></tbody>
+          <tfoot>
+            <tr>
+              <td class="lp-date"></td>
+              <th scope="row" id="start-example-total-label"></th>
+              <td class="lp-in"></td>
+              <td class="lp-out"><span class="lp-total" id="start-example-total"></span></td>
+            </tr>
+          </tfoot>
+        </table>
+        <p class="lp-note" id="start-example-note"></p>
+      </div>
+    </section>
+
+    <section class="screen start-ledger" id="screen-start-ledger" aria-labelledby="start-ledger-heading" hidden>
+      <p class="back"><a href="#/" id="start-ledger-back">Back</a></p>
+      <h2 class="form-heading" id="start-ledger-heading" tabindex="-1">Start my own ledger</h2>
+      <p class="needed-intro"><span>Fields marked</span> <strong>*</strong> <span>are needed. Everything else can wait.</span></p>
+
+      <div class="replace-box" id="start-replace" role="alert" hidden>
+        <p id="start-replace-text"></p>
+        <p><button type="button" class="button button-outline" id="start-replace-export">Export a backup</button></p>
+        <p class="check-field">
+          <input type="checkbox" id="start-replace-yes">
+          <label for="start-replace-yes">Yes, replace the ledger saved in this browser</label>
+        </p>
+      </div>
+
+      <p class="form-problem" id="start-problem" role="alert" hidden></p>
+
+      <section class="form-section form-section-first" aria-labelledby="start-contract-heading">
+        <h3 id="start-contract-heading">Which contract is it for?</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="start-client">Customer<span class="star" aria-hidden="true"> *</span></label>
+            <input type="text" id="start-client" maxlength="80" autocomplete="organization" aria-required="true" aria-describedby="start-client-problem">
+            <p class="field-problem" id="start-client-problem" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="start-provider">Your company<span class="star" aria-hidden="true"> *</span></label>
+            <input type="text" id="start-provider" maxlength="80" aria-required="true" aria-describedby="start-provider-problem">
+            <p class="field-problem" id="start-provider-problem" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="start-contract-start">Contract start date<span class="star" aria-hidden="true"> *</span></label>
+            <input type="date" id="start-contract-start" aria-required="true" aria-describedby="start-contract-start-problem">
+            <p class="field-problem" id="start-contract-start-problem" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="start-term">Contract length<span class="star" aria-hidden="true"> *</span></label>
+            <select id="start-term" aria-required="true" aria-describedby="start-term-problem">
+              <option value="">Choose the length</option>
+              <option value="1">1 year</option>
+              <option value="2">2 years</option>
+              <option value="3">3 years</option>
+              <option value="4">4 years</option>
+              <option value="5">5 years</option>
+            </select>
+            <p class="field-problem" id="start-term-problem" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="start-people-heading">
+        <h3 id="start-people-heading">Who will use it?</h3>
+        <div class="form-field">
+          <label for="start-teams">Teams that log hours<span class="star" aria-hidden="true"> *</span></label>
+          <textarea id="start-teams" rows="4" aria-required="true" aria-describedby="start-teams-hint start-teams-problem"></textarea>
+          <p class="hint" id="start-teams-hint">One team on each line. You can add more later.</p>
+          <p class="field-problem" id="start-teams-problem" hidden></p>
+        </div>
+        <div class="form-field form-field-narrow">
+          <label for="start-reviewer">Who reviews and approves?<span class="star" aria-hidden="true"> *</span></label>
+          <input type="text" id="start-reviewer" maxlength="160" aria-required="true" aria-describedby="start-reviewer-hint start-reviewer-problem">
+          <p class="hint" id="start-reviewer-hint">Usually the delivery manager. Only this person can approve.</p>
+          <p class="field-problem" id="start-reviewer-problem" hidden></p>
+        </div>
+      </section>
+
+      <section class="form-section form-section-more" aria-label="More settings">
+        <button type="button" class="link-button toggle-button" id="start-more-toggle" aria-expanded="false" aria-controls="start-more">Add CIP hours and more settings (optional)</button>
+        <div class="form-grid" id="start-more" hidden>
+          <div class="form-field">
+            <span class="field-label" id="start-cip-label">CIP hours in the contract</span>
+            <div class="rate-row">
+              <input type="text" id="start-cip" inputmode="decimal" aria-label="CIP hours in the contract" aria-describedby="start-cip-hint start-cip-problem">
+              <select id="start-cip-per" aria-label="CIP hours per"></select>
+            </div>
+            <p class="hint" id="start-cip-hint">Leave empty if the contract has none.</p>
+            <p class="field-problem" id="start-cip-problem" hidden></p>
+            <p class="field-problem" id="start-cip-per-problem" hidden></p>
+          </div>
+          <div class="form-field" id="start-carry-field">
+            <label for="start-carry">Do unused CIP hours carry over?</label>
+            <select id="start-carry" aria-describedby="start-carry-hint start-carry-note start-carry-problem"></select>
+            <p class="hint" id="start-carry-hint">Choose what the contract says.</p>
+            <p class="hint" id="start-carry-note" hidden></p>
+            <p class="field-problem" id="start-carry-problem" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="start-rate">Reference rate for one hour</label>
+            <div class="rate-row">
+              <input type="text" id="start-rate" inputmode="decimal" aria-describedby="start-rate-hint start-rate-problem">
+              <select id="start-currency" aria-label="Currency"></select>
+            </div>
+            <p class="hint" id="start-rate-hint">Used only to show an indicative value.</p>
+            <p class="field-problem" id="start-rate-problem" hidden></p>
+            <p class="field-problem" id="start-currency-problem" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="start-admin">Contract owner</label>
+            <input type="text" id="start-admin" maxlength="160" aria-describedby="start-admin-hint start-admin-problem">
+            <p class="hint" id="start-admin-hint">Approves the contract list. Leave empty if it is the reviewer.</p>
+            <p class="field-problem" id="start-admin-problem" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="start-reviewer-team">Team the reviewer also logs hours for</label>
+            <input type="text" id="start-reviewer-team" maxlength="80" aria-describedby="start-reviewer-team-problem">
+            <p class="field-problem" id="start-reviewer-team-problem" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="start-project">Name for this ledger</label>
+            <input type="text" id="start-project" maxlength="80" aria-describedby="start-project-hint start-project-problem">
+            <p class="hint" id="start-project-hint">Leave empty to use the customer name.</p>
+            <p class="field-problem" id="start-project-problem" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-end">
+        <button type="button" class="button button-primary button-large" id="start-submit">Start this ledger</button>
+        <p class="form-storage-line" id="start-ledger-storage"></p>
+      </div>
+    </section>
+
+    <section class="screen activities" id="screen-activities" aria-labelledby="activities-heading" hidden>
+      <h2 class="visually-hidden" id="activities-heading" tabindex="-1">Activities</h2>
+      <div class="summary">
+        <div class="summary-figures">
+          <p class="headline" id="headline"></p>
+          <div class="year-track" id="year-track" aria-hidden="true"></div>
+          <p class="quiet" id="day-count"></p>
+        </div>
+        <div class="summary-buttons">
+          <button type="button" class="button button-outline" id="open-contract-view">Contract view</button>
+          <a class="button button-primary button-link" id="new-activity" href="#/activities/new" hidden>New activity</a>
+        </div>
+      </div>
+      <p class="flash" id="list-flash" role="status" hidden></p>
+      <p class="no-baseline" id="no-baseline" hidden><span id="no-baseline-text"></span> <a href="#/contract" id="no-baseline-link" hidden>Set up the contract list</a></p>
+
+      <div class="filters" role="search" aria-labelledby="filters-heading">
+        <h3 class="visually-hidden" id="filters-heading">Filter the list</h3>
+        <div class="field">
+          <label for="filter-status">Status</label>
+          <select id="filter-status"></select>
+        </div>
+        <div class="field">
+          <label for="filter-team">Team</label>
+          <select id="filter-team"></select>
+        </div>
+        <div class="field">
+          <label for="filter-type">Type</label>
+          <select id="filter-type"></select>
+        </div>
+        <div class="field">
+          <label for="filter-month">Month with effort</label>
+          <select id="filter-month"></select>
+        </div>
+        <div class="field field-wide">
+          <label for="filter-search">Search titles, descriptions and numbers</label>
+          <input type="search" id="filter-search" autocomplete="off">
+        </div>
+        <div class="filter-result">
+          <p id="filter-count" role="status"></p>
+          <button type="button" class="button button-small" id="clear-filters" hidden>Clear filters</button>
+        </div>
+      </div>
+
+      <div class="list-wrap">
+        <table class="list" id="activity-table">
+          <caption class="visually-hidden" id="activity-table-caption">Activities, newest first</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-number">Number</th>
+              <th scope="col" class="col-title">Title</th>
+              <th scope="col" class="col-status">Status</th>
+              <th scope="col" class="col-contract">In the contract</th>
+              <th scope="col" class="col-beyond">Beyond the contract</th>
+            </tr>
+          </thead>
+          <tbody id="activity-rows"></tbody>
+        </table>
+      </div>
+      <p class="list-empty" id="list-empty" hidden></p>
+      <div class="list-foot">
+        <p class="quiet" id="list-shown"></p>
+        <button type="button" class="button button-outline" id="show-more" hidden>Show more</button>
+      </div>
+    </section>
+
+    <section class="screen activity" id="screen-activity" aria-labelledby="activity-heading" hidden>
+      <p class="back"><a href="#/activities" id="activity-back">All activities</a></p>
+      <h2 id="activity-heading" tabindex="-1"></h2>
+      <p class="flash" id="activity-flash" role="status" hidden></p>
+      <div class="activity-actions" id="activity-actions" hidden>
+        <button type="button" class="button button-primary" id="open-join">Add my team's hours</button>
+      </div>
+      <p class="quiet" id="activity-read-reason" hidden></p>
+      <div class="activity-actions" id="activity-review-actions" hidden>
+        <a class="button button-primary button-link" id="activity-review" href="#/review">Review this activity</a>
+        <button type="button" class="button button-outline" id="activity-reopen" aria-expanded="false" aria-controls="activity-reopen-box">Reopen for review</button>
+      </div>
+      <div class="reopen-box" id="activity-reopen-box" hidden>
+        <p id="activity-reopen-effect"></p>
+        <div class="form-field">
+          <label for="activity-reopen-note">Note (optional)</label>
+          <input type="text" id="activity-reopen-note" maxlength="300">
+        </div>
+        <p class="field-problem" id="activity-reopen-problem" role="alert" hidden></p>
+        <p class="data-buttons">
+          <button type="button" class="button button-primary" id="activity-reopen-confirm">Reopen it</button>
+          <button type="button" class="button button-outline" id="activity-reopen-cancel">Cancel</button>
+        </p>
+      </div>
+      <div id="activity-body"></div>
+    </section>
+
+    <section class="screen form-screen" id="screen-form" aria-labelledby="form-heading" hidden>
+      <p class="back"><a href="#/activities" id="form-back">All activities</a></p>
+      <h2 class="form-heading" id="form-heading" tabindex="-1">New activity</h2>
+      <p class="question-box" id="form-reviewer-note" hidden>You are editing as the reviewer. Every change goes into the history.</p>
+      <p class="needed-intro"><span>Fields marked</span> <strong>*</strong> <span>are needed. Everything else can wait.</span></p>
+
+      <div class="question-box" id="form-question" hidden>
+        <h3>Question from the reviewer</h3>
+        <p id="form-question-text"></p>
+        <p class="quiet" id="form-question-by"></p>
+      </div>
+
+      <div class="form-layout">
+        <div class="form-main">
+          <section class="form-section form-section-first" aria-labelledby="af-work-heading">
+            <h3 id="af-work-heading">What was the work?</h3>
+            <div class="form-field">
+              <label for="af-title">Title<span class="star" aria-hidden="true"> *</span></label>
+              <input type="text" class="input-large" id="af-title" maxlength="120" autocomplete="off" aria-required="true" aria-describedby="af-title-problem">
+              <p class="field-problem" id="af-title-problem" hidden></p>
+            </div>
+            <div class="notice" id="af-notice" role="status" hidden></div>
+            <div class="form-field">
+              <span class="field-label" id="af-type-label">Type of work<span class="star" aria-hidden="true"> *</span></span>
+              <div class="type-cards" id="af-type" role="radiogroup" aria-labelledby="af-type-label" aria-required="true">
+                <label class="type-card" for="af-type-run"><input type="radio" name="af-type" id="af-type-run" value="Run"><span><strong>Run</strong><span class="type-hint" id="af-type-hint-run"></span></span></label>
+                <label class="type-card" for="af-type-development"><input type="radio" name="af-type" id="af-type-development" value="Development"><span><strong>Development</strong><span class="type-hint" id="af-type-hint-development"></span></span></label>
+                <label class="type-card" for="af-type-advisory"><input type="radio" name="af-type" id="af-type-advisory" value="Advisory"><span><strong>Advisory</strong><span class="type-hint" id="af-type-hint-advisory"></span></span></label>
+              </div>
+              <p class="type-change" id="af-type-change" role="status" hidden></p>
+              <p class="field-problem" id="af-type-problem" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="af-description">What was done?<span class="star" aria-hidden="true"> *</span></label>
+              <textarea id="af-description" rows="3" maxlength="1000" aria-required="true" aria-describedby="af-description-hint af-description-problem"></textarea>
+              <p class="hint" id="af-description-hint">Include what went beyond your usual work.</p>
+              <p class="field-problem" id="af-description-problem" hidden></p>
+            </div>
+            <div class="hints-box hints-inline" id="af-hints-inline" hidden></div>
+            <div class="form-field form-field-narrow">
+              <label for="af-reason">Why might it be extra?</label>
+              <select id="af-reason" aria-describedby="af-reason-hint af-reason-problem"></select>
+              <p class="hint" id="af-reason-hint">Your view only. The reviewer makes the decision.</p>
+              <p class="field-problem" id="af-reason-problem" hidden></p>
+            </div>
+          </section>
+
+          <section class="form-section" aria-labelledby="af-asked-heading">
+            <h3 id="af-asked-heading">Who asked for it?</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="af-requester">Name and role<span class="star" aria-hidden="true"> *</span></label>
+                <input type="text" id="af-requester" maxlength="80" autocomplete="off" aria-required="true" aria-describedby="af-requester-problem">
+                <p class="field-problem" id="af-requester-problem" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="af-request-date">Date of the request</label>
+                <input type="date" id="af-request-date" aria-describedby="af-request-date-problem">
+                <p class="field-problem" id="af-request-date-problem" hidden></p>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="af-proof">Proof of the request<span class="star" aria-hidden="true"> *</span></label>
+              <input type="text" id="af-proof" maxlength="300" autocomplete="off" aria-required="true" aria-describedby="af-proof-hint af-proof-problem">
+              <p class="hint" id="af-proof-hint">Paste a link or a file name, such as an email or a ticket. The file itself is not stored here.</p>
+              <p class="field-problem" id="af-proof-problem" hidden></p>
+            </div>
+            <div class="evidence-list" id="af-evidence-list"></div>
+            <p class="field-problem" id="af-evidence-problem" hidden></p>
+            <p><button type="button" class="link-button link-left" id="af-add-evidence">Add more evidence</button></p>
+          </section>
+
+          <section class="form-section" aria-labelledby="af-hours-heading">
+            <div>
+              <h3 id="af-hours-heading">How many hours did your team spend?</h3>
+              <p class="section-intro" id="af-lines-intro"></p>
+            </div>
+            <div class="lines" id="af-lines" tabindex="-1" aria-labelledby="af-hours-heading">
+              <div class="line-head" aria-hidden="true">
+                <span class="line-head-team">Team</span>
+                <span>Date<span class="star"> *</span></span>
+                <span>Phase<span class="star"> *</span></span>
+                <span>People<span class="star"> *</span></span>
+                <span>Hours each<span class="star"> *</span></span>
+                <span class="num">Hours</span>
+                <span></span>
+              </div>
+              <div class="line-rows" id="af-line-rows"></div>
+            </div>
+            <p class="field-problem" id="af-lines-problem" hidden></p>
+            <div class="lines-foot">
+              <button type="button" class="button button-outline" id="af-add-line">Add another line</button>
+              <strong class="lines-total" id="af-total"></strong>
+            </div>
+            <div class="other-lines" id="af-other-lines" hidden></div>
+          </section>
+
+          <section class="form-section form-section-more" aria-label="More details">
+            <button type="button" class="link-button toggle-button" id="af-more-toggle" aria-expanded="false" aria-controls="af-more">Add more details (optional)</button>
+            <div class="form-grid" id="af-more" hidden>
+              <div class="form-field">
+                <label for="af-category">Service category</label>
+                <select id="af-category" aria-describedby="af-category-problem"></select>
+                <p class="field-problem" id="af-category-problem" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="af-channel">How they asked</label>
+                <select id="af-channel" aria-describedby="af-channel-problem"></select>
+                <p class="field-problem" id="af-channel-problem" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="af-catalogue">Is it in the service catalogue?</label>
+                <select id="af-catalogue" aria-describedby="af-catalogue-problem"></select>
+                <p class="field-problem" id="af-catalogue-problem" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="af-change-type">Change type</label>
+                <select id="af-change-type" aria-describedby="af-change-type-problem"></select>
+                <p class="field-problem" id="af-change-type-problem" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="af-rfcs">Change record numbers (RFC)</label>
+                <input type="text" id="af-rfcs" autocomplete="off" aria-describedby="af-list-hint af-rfcs-problem">
+                <p class="field-problem" id="af-rfcs-problem" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="af-tickets">Ticket numbers</label>
+                <input type="text" id="af-tickets" autocomplete="off" aria-describedby="af-list-hint af-tickets-problem">
+                <p class="field-problem" id="af-tickets-problem" hidden></p>
+              </div>
+              <p class="hint form-grid-wide" id="af-list-hint">Separate several with commas.</p>
+              <fieldset class="form-field form-grid-wide pair" aria-describedby="af-window-problem">
+                <legend>Change window</legend>
+                <div class="pair-row">
+                  <div class="form-field">
+                    <label for="af-window-start">Starts</label>
+                    <input type="datetime-local" id="af-window-start">
+                  </div>
+                  <div class="form-field">
+                    <label for="af-window-end">Ends</label>
+                    <input type="datetime-local" id="af-window-end">
+                  </div>
+                </div>
+                <p class="field-problem" id="af-window-problem" hidden></p>
+              </fieldset>
+              <fieldset class="form-field form-grid-wide pair" aria-describedby="af-volume-problem">
+                <legend>How many (servers, reports or users)</legend>
+                <div class="pair-row">
+                  <div class="form-field">
+                    <label for="af-volume-count">Number</label>
+                    <input type="text" id="af-volume-count" inputmode="decimal">
+                  </div>
+                  <div class="form-field">
+                    <label for="af-volume-unit">Of what</label>
+                    <input type="text" id="af-volume-unit" maxlength="80">
+                  </div>
+                </div>
+                <p class="field-problem" id="af-volume-problem" hidden></p>
+              </fieldset>
+              <div class="form-grid-wide dev-only" id="af-dev" hidden>
+                <div class="form-field form-field-narrow">
+                  <label for="af-sprint">Sprint</label>
+                  <input type="text" id="af-sprint" maxlength="80" aria-describedby="af-sprint-problem">
+                  <p class="field-problem" id="af-sprint-problem" hidden></p>
+                </div>
+                <fieldset class="form-field pair" aria-describedby="af-sprint-impact-problem">
+                  <legend>Sprint impact</legend>
+                  <div class="impact-rows" id="af-impact-rows"></div>
+                  <p class="field-problem" id="af-sprint-impact-problem" hidden></p>
+                  <p><button type="button" class="link-button link-left" id="af-add-story">Add a story</button></p>
+                </fieldset>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="form-aside" id="af-aside" aria-label="Check and submit">
+          <div class="mini-line">
+            <div class="mini-head" aria-hidden="true"><span>Contract</span><span>Beyond the contract</span></div>
+            <div class="mini-row">
+              <span class="mini-contract"></span>
+              <span class="mini-beyond" id="af-bar"></span>
+            </div>
+            <p class="small-text quiet" id="af-dashed">Dashed until the reviewer decides.</p>
+          </div>
+          <div class="checklist">
+            <h3 id="af-check-heading">Before you submit</h3>
+            <ul class="checklist-rows" id="af-checklist" aria-labelledby="af-check-heading"></ul>
+          </div>
+          <p class="form-alert" id="af-problem" role="alert" hidden></p>
+          <div class="aside-buttons">
+            <button type="button" class="button button-primary button-large" id="af-submit">Submit for review</button>
+            <a class="button button-outline button-link" id="af-later" href="#/activities">Finish later</a>
+            <p class="small-text quiet" id="af-save-line" role="status"></p>
+          </div>
+          <div class="hints-box" id="af-hints" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen review" id="screen-review-denied" aria-labelledby="denied-heading" hidden>
+      <h2 class="review-title" id="denied-heading" tabindex="-1">Review</h2>
+      <p class="review-headline" id="denied-text"></p>
+      <p class="data-buttons">
+        <button type="button" class="button button-outline" id="denied-switch">Switch person</button>
+        <a class="button button-outline button-link" id="denied-all" href="#/activities">All activities</a>
+      </p>
+    </section>
+
+    <section class="screen review" id="screen-review" aria-labelledby="review-heading" hidden>
+      <div class="review-top">
+        <div>
+          <h2 class="review-title" id="review-heading" tabindex="-1">Review</h2>
+          <p class="review-headline"><strong id="review-headline-lead"></strong> <span id="review-headline-rest"></span></p>
+        </div>
+        <div class="review-buttons" id="review-buttons">
+          <a class="button button-outline button-link" id="review-run-check" href="#/review/check">Run the AI check</a>
+          <a class="button button-primary button-link" id="review-start" href="#/review">Start reviewing</a>
+        </div>
+      </div>
+      <p class="flash" id="review-flash" role="status" hidden><span id="review-flash-text"></span> <a href="#/activities" id="review-flash-open">Open it</a></p>
+      <p id="review-empty" hidden><a href="#/activities" id="review-to-activities">Go to the activities</a></p>
+      <div class="review-table-wrap" id="review-table-wrap">
+        <table class="review-table">
+          <caption class="visually-hidden">Waiting for review</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-number">Number</th>
+              <th scope="col">Title</th>
+              <th scope="col" class="col-teams">Teams</th>
+              <th scope="col" class="col-requested">Requested</th>
+              <th scope="col" class="col-line"><span class="visually-hidden">Contract</span></th>
+              <th scope="col" class="col-hours">Hours</th>
+              <th scope="col" class="col-ai">AI check</th>
+            </tr>
+          </thead>
+          <tbody id="review-rows"></tbody>
+        </table>
+        <p class="review-optional" id="review-optional">The AI check is optional. It only suggests. You make every decision.</p>
+      </div>
+      <section class="review-lead" aria-labelledby="review-lead-heading">
+        <h3 id="review-lead-heading">Waiting for an answer from a lead</h3>
+        <p id="review-lead-sentence" hidden></p>
+        <ul class="review-lead-list" id="review-lead-list"></ul>
+        <p id="review-lead-none" hidden></p>
+      </section>
+    </section>
+
+    <section class="screen decide" id="screen-decide" aria-labelledby="decide-heading" hidden>
+      <div class="decide-top">
+        <a href="#/review" id="decide-back">Review</a>
+        <span class="decide-nav" id="decide-nav">
+          <a href="#/review" id="decide-previous">Previous</a>
+          <span id="decide-position"></span>
+          <a href="#/review" id="decide-next">Next</a>
+        </span>
+      </div>
+      <p class="flash" id="decide-flash" role="status" hidden><span id="decide-flash-text"></span> <a href="#/activities" id="decide-flash-open">Open it</a></p>
+      <h2 class="decide-heading" id="decide-heading" tabindex="-1"></h2>
+      <p class="decide-logged" id="decide-logged"></p>
+      <p class="quiet" id="decide-not-waiting" hidden></p>
+      <div class="decide-layout">
+        <div class="decide-record">
+          <div id="decide-record"></div>
+          <p class="decide-edit"><a class="button button-outline button-link" id="decide-edit" href="#/review">Edit this activity</a></p>
+        </div>
+        <aside class="decide-aside" id="decide-aside" aria-label="Your decision">
+          <div class="suggestion-box" id="decide-suggestion">
+            <p class="suggestion-label" id="decide-suggestion-label">AI suggestion. The reviewer decides.</p>
+            <div id="decide-suggestion-body"></div>
+            <p><button type="button" class="button button-outline" id="decide-use">Use this suggestion</button></p>
+          </div>
+          <p class="decide-problem-box" id="decide-no-baseline" hidden><span id="decide-no-baseline-text"></span> <a href="#/contract" id="decide-no-baseline-link">See the contract list</a></p>
+          <div class="decide-form" id="decide-form">
+            <fieldset class="decide-choices" id="decide-choices">
+              <legend><h3 class="decide-choices-heading">Your decision</h3></legend>
+              <div class="choice-grid">
+                <label class="choice" id="decide-choice-out" for="decide-tag-out"><input type="radio" name="decide-tag" id="decide-tag-out" value="Out of contract"><span><strong>Out of contract</strong><span class="choice-hint">Nothing in the contract covers it</span></span></label>
+                <label class="choice" id="decide-choice-cip" for="decide-tag-cip"><input type="radio" name="decide-tag" id="decide-tag-cip" value="CIP"><span><strong>CIP</strong><span class="choice-hint"></span></span></label>
+                <label class="choice" id="decide-choice-ru" for="decide-tag-ru"><input type="radio" name="decide-tag" id="decide-tag-ru" value="Resource unit"><span><strong>Resource unit</strong><span class="choice-hint">Flagged for billing</span></span></label>
+                <label class="choice" id="decide-choice-in" for="decide-tag-in"><input type="radio" name="decide-tag" id="decide-tag-in" value="In scope"><span><strong>In scope</strong><span class="choice-hint">Normal contract work</span></span></label>
+              </div>
+            </fieldset>
+            <p class="quiet" id="decide-nothing-chosen">Choose one, or use the suggestion. Nothing is chosen for you.</p>
+            <div class="form-field" id="decide-item-field" hidden>
+              <label for="decide-item">Contract item<span class="star" aria-hidden="true"> *</span></label>
+              <select id="decide-item" aria-required="true"></select>
+            </div>
+            <div class="form-field" id="decide-category-field">
+              <label for="decide-category">Service category<span class="star" aria-hidden="true"> *</span></label>
+              <select id="decide-category"></select>
+            </div>
+            <div class="form-field">
+              <label for="decide-note">Note</label>
+              <input type="text" id="decide-note" maxlength="300">
+            </div>
+            <div class="decide-totals">
+              <h3>What this does to your totals</h3>
+              <div class="effect-line" aria-hidden="true">
+                <div class="effect-contract" id="decide-effect-contract"></div>
+                <div class="effect-beyond" id="decide-effect-beyond"></div>
+              </div>
+              <p id="decide-effect" aria-live="polite"></p>
+            </div>
+          </div>
+          <p class="form-alert" id="decide-problem" role="alert" hidden></p>
+          <div class="decide-buttons">
+            <button type="button" class="button button-primary button-large" id="decide-main">Approve as extra work</button>
+            <button type="button" class="button button-outline" id="decide-send-toggle" aria-expanded="false" aria-controls="decide-send">Send back with a question</button>
+            <div class="decide-send" id="decide-send" hidden>
+              <label for="decide-question"><span id="decide-question-label">Your question for</span><span class="star" aria-hidden="true"> *</span></label>
+              <textarea id="decide-question" rows="3" maxlength="300" aria-required="true" aria-describedby="decide-who-sees"></textarea>
+              <p class="small-text quiet" id="decide-who-sees"></p>
+              <p class="field-problem" id="decide-question-problem" role="alert" hidden></p>
+              <p><button type="button" class="button button-primary" id="decide-send-it">Send it back</button></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen ai-check" id="screen-ai-check" aria-labelledby="ai-check-heading" hidden>
+      <p class="back"><a href="#/review" id="ai-check-back">Review</a></p>
+      <h2 class="review-title" id="ai-check-heading" tabindex="-1">AI check</h2>
+      <p class="ai-check-intro">Your company's AI reads the records and suggests whether the contract covers them. This page then checks its answer. Nothing is decided here.</p>
+      <p class="decide-problem-box" id="ai-none" hidden></p>
+      <section class="check-step" id="ai-step-choose" aria-labelledby="ai-step1-heading">
+        <span class="step-number" aria-hidden="true">1</span>
+        <div class="step-body">
+          <h3 id="ai-step1-heading">Choose the activities</h3>
+          <div class="ai-choices" id="ai-choices" role="group" aria-labelledby="ai-step1-heading"></div>
+          <p class="ai-choose-buttons">
+            <button type="button" class="link-button link-left" id="ai-clear-all">Clear all</button>
+            <button type="button" class="link-button link-left" id="ai-choose-all">Choose all</button>
+          </p>
+          <div class="ai-left-out" id="ai-left-out" hidden></div>
+          <p class="field-problem" id="ai-new-prompt" role="status" hidden></p>
+        </div>
+      </section>
+      <div id="ai-prompts"></div>
+      <p class="ai-finish" id="ai-finish"><a class="button button-primary button-large button-link" id="ai-start-reviewing" href="#/review">Start reviewing</a></p>
+    </section>
+
+    <section class="screen review" id="screen-contract-denied" aria-labelledby="contract-denied-heading" hidden>
+      <h2 class="review-title" id="contract-denied-heading" tabindex="-1">Contract</h2>
+      <p class="review-headline" id="contract-denied-text"></p>
+      <p class="data-buttons">
+        <button type="button" class="button button-outline" id="contract-denied-switch">Switch person</button>
+        <a class="button button-outline button-link" id="contract-denied-back" href="#/contract">Contract</a>
+      </p>
+    </section>
+
+    <section class="screen contract" id="screen-contract" aria-labelledby="contract-heading" hidden>
+      <p class="back" id="contract-back-wrap" hidden><a href="#/contract" id="contract-back">What the contract covers now</a></p>
+      <div class="review-top contract-top">
+        <div class="review-top-text">
+          <h2 class="review-title" id="contract-heading" tabindex="-1">What the contract covers</h2>
+          <p class="review-headline" id="contract-in-force"><strong id="contract-in-force-lead"></strong> <span id="contract-in-force-rest"></span></p>
+          <p class="review-headline" id="contract-older" hidden></p>
+        </div>
+        <div class="review-buttons" id="contract-buttons" hidden>
+          <a class="button button-outline button-link" id="contract-settings" href="#/contract/settings">Settings</a>
+          <button type="button" class="button button-primary" id="contract-new" aria-expanded="false" aria-controls="contract-new-box">New version for a change</button>
+        </div>
+      </div>
+      <p class="flash" id="contract-flash" role="status" hidden><span id="contract-flash-text"></span> <a id="contract-flash-link" href="#/review" hidden>Go to Review</a></p>
+      <div class="contract-box" id="contract-new-box" hidden>
+        <h3 id="contract-new-heading">New version for a change</h3>
+        <p id="contract-new-intro"></p>
+        <div class="contract-new-fields">
+          <div class="form-field contract-new-what">
+            <label for="contract-new-source">What changed the contract?<span class="star" aria-hidden="true"> *</span></label>
+            <input type="text" id="contract-new-source" maxlength="200" aria-required="true">
+          </div>
+          <div class="form-field contract-new-date">
+            <label for="contract-new-date">Starts on<span class="star" aria-hidden="true"> *</span></label>
+            <input type="date" id="contract-new-date" aria-required="true">
+          </div>
+        </div>
+        <p class="field-problem" id="contract-new-problem" role="alert" hidden></p>
+        <p class="contract-box-buttons">
+          <button type="button" class="button button-primary" id="contract-new-make">Make version</button>
+          <button type="button" class="button button-outline" id="contract-new-cancel">Cancel</button>
+        </p>
+      </div>
+      <div class="contract-empty" id="contract-empty" hidden>
+        <p class="review-headline" id="contract-empty-text">There is no contract list yet. Work can be logged, but not approved.</p>
+        <p class="contract-box-buttons" id="contract-empty-buttons">
+          <a class="button button-primary button-link" id="contract-draft-ai" href="#/contract/draft">Draft it with AI</a>
+          <button type="button" class="button button-outline" id="contract-type-it">Type it yourself</button>
+        </p>
+      </div>
+      <div class="contract-box contract-draft-note" id="contract-draft-note" hidden>
+        <p id="contract-draft-text"></p>
+        <p class="contract-box-buttons" id="contract-draft-buttons">
+          <a class="button button-primary button-link" id="contract-continue" href="#/contract/check">Continue</a>
+          <button type="button" class="button button-outline" id="contract-discard" aria-expanded="false" aria-controls="contract-discard-box">Discard the draft</button>
+        </p>
+        <div class="contract-discard-box" id="contract-discard-box" hidden>
+          <p id="contract-discard-ask">Discard this draft? What it holds is lost. The approved versions stay as they are.</p>
+          <p class="contract-box-buttons">
+            <button type="button" class="button button-primary" id="contract-discard-yes">Yes, discard it</button>
+            <button type="button" class="button button-outline" id="contract-discard-no">Keep it</button>
+          </p>
+        </div>
+      </div>
+      <div id="contract-upcoming" hidden></div>
+      <div class="version-bar-wrap" id="version-bar-wrap" hidden>
+        <p class="visually-hidden" id="version-bar-words"></p>
+        <div class="version-bar-today-row" aria-hidden="true"><span class="version-bar-today" id="version-bar-today">Today</span></div>
+        <div class="version-bar" id="version-bar" aria-hidden="true"></div>
+        <div class="version-bar-dates" id="version-bar-dates" aria-hidden="true"></div>
+        <ol class="version-list" id="version-list" aria-hidden="true"></ol>
+      </div>
+      <div class="contract-tools" id="contract-tools" hidden>
+        <p class="contract-words-toggle"><input type="checkbox" id="contract-words"> <label for="contract-words">Show the contract's own words</label></p>
+        <a id="contract-look" href="#/contract" hidden></a>
+      </div>
+      <div class="cover" id="cover" hidden>
+        <section class="cover-in" aria-labelledby="cover-in-heading">
+          <h3 class="cover-head" id="cover-in-heading">In the contract</h3>
+          <div class="cover-body" id="cover-in"></div>
+        </section>
+        <section class="cover-out" aria-labelledby="cover-out-heading">
+          <h3 class="cover-head" id="cover-out-heading">Beyond the contract</h3>
+          <div class="cover-body" id="cover-out"></div>
+        </section>
+      </div>
+      <p class="contract-example" id="contract-example-wrap" hidden><a id="contract-example" href="#/contract/draft">See how the first list was drafted</a></p>
+    </section>
+
+    <section class="screen ai-check contract-draft" id="screen-contract-draft" aria-labelledby="draft-heading" hidden>
+      <p class="back"><a href="#/contract" id="draft-back">Contract</a></p>
+      <h2 class="review-title" id="draft-heading" tabindex="-1">Draft the contract list with AI</h2>
+      <p class="ai-check-intro"><span id="draft-intro">Your company's AI reads the contract and lists what it includes, what it excludes and what it counts by volume. You check every line before it is used.</span> <button type="button" class="link-button link-inline" id="draft-type">Type the list yourself instead</button></p>
+      <p class="example-note" id="draft-example" hidden>This is an example with a made-up contract. Nothing you do here changes the demo.</p>
+      <p class="confidential-box"><strong>A contract is confidential.</strong> <span>Use only an AI tool your company allows for contracts, and leave out prices and personal data. The page itself never sends the text anywhere.</span></p>
+      <section class="check-step" aria-labelledby="draft-step1-heading">
+        <span class="step-number" aria-hidden="true">1</span>
+        <div class="step-body">
+          <h3 id="draft-step1-heading">Give the AI the contract</h3>
+          <fieldset class="draft-mode">
+            <legend class="visually-hidden">Give the AI the contract</legend>
+            <div class="choice-grid draft-choice-grid">
+              <label class="choice" id="draft-choice-text" for="draft-mode-text"><input type="radio" name="draft-mode" id="draft-mode-text" value="text"><span><strong>Paste the text here</strong><span class="choice-hint">Best choice. The page can then check every quote for you.</span></span></label>
+              <label class="choice" id="draft-choice-attached" for="draft-mode-attached"><input type="radio" name="draft-mode" id="draft-mode-attached" value="attached"><span><strong>Attach the file in your AI</strong><span class="choice-hint">For a PDF you cannot copy from. You compare every quote by hand.</span></span></label>
+            </div>
+          </fieldset>
+          <div class="form-field" id="draft-text-field">
+            <label for="draft-text">Contract text<span class="star" aria-hidden="true"> *</span></label>
+            <textarea class="answer-box contract-text-box" id="draft-text" rows="8" aria-required="true" aria-describedby="draft-text-hint draft-text-problem"></textarea>
+            <p class="small-text quiet" id="draft-text-hint">Usually only the services schedule is needed. The text is not saved in the ledger.</p>
+            <p class="field-problem" id="draft-text-problem" role="alert" hidden></p>
+          </div>
+        </div>
+      </section>
+      <section class="check-step" aria-labelledby="draft-step2-heading">
+        <span class="step-number" aria-hidden="true">2</span>
+        <div class="step-body">
+          <h3 id="draft-step2-heading">Copy the prompt and paste it into your company's AI</h3>
+          <pre class="prompt-box" id="draft-prompt" tabindex="0" role="region" aria-label="The prompt"></pre>
+          <p class="prompt-actions">
+            <button type="button" class="button button-primary" id="draft-copy">Copy prompt</button>
+            <span class="prompt-names" id="draft-prompt-note"></span>
+          </p>
+          <p class="small-text" id="draft-copied" role="status" hidden></p>
+        </div>
+      </section>
+      <section class="check-step" aria-labelledby="draft-step3-heading">
+        <span class="step-number" aria-hidden="true">3</span>
+        <div class="step-body">
+          <h3 id="draft-step3-heading">Paste the AI's answer here</h3>
+          <textarea class="answer-box" id="draft-answer" rows="6" aria-label="The AI's answer"></textarea>
+          <p class="answer-actions">
+            <button type="button" class="button button-outline" id="draft-check">Check the answer</button>
+            <button type="button" class="link-button link-left" id="draft-made-up" hidden>Use a made-up AI answer</button>
+          </p>
+          <p class="small-text quiet" id="draft-made-up-note" hidden>Demo only: fills the box with a made-up answer for the made-up contract.</p>
+          <p class="field-problem" id="draft-answer-problem" role="alert" hidden></p>
+          <div class="draft-repair" id="draft-repair" hidden>
+            <h4 id="draft-repair-heading">Let the AI fix what is left</h4>
+            <p id="draft-repair-text"></p>
+            <p><button type="button" class="button button-outline" id="draft-repair-copy">Copy a repair prompt</button></p>
+            <p class="small-text" id="draft-repair-copied" role="status" hidden></p>
+            <p class="small-text quiet">Paste the AI's next answer in the same box and check it again.</p>
+            <pre class="prompt-box" id="draft-repair-prompt" tabindex="0" role="region" aria-label="Copy a repair prompt"></pre>
+          </div>
+          <p class="flash" id="draft-fixed" role="status" hidden></p>
+          <p id="draft-to-check-wrap" hidden><a class="button button-outline button-link" id="draft-to-check" href="#/contract/check">Go to the check</a></p>
+        </div>
+      </section>
+    </section>
+
+    <section class="screen contract-check" id="screen-contract-check" aria-labelledby="cd-heading" hidden>
+      <p class="back"><a href="#/contract/draft" id="cd-back">Back to the AI step</a></p>
+      <h2 class="review-title" id="cd-heading" tabindex="-1">Check the draft of version</h2>
+      <p class="cd-summary"><strong id="cd-summary-lead"></strong> <span id="cd-summary-rest"></span> <span class="cd-goto" id="cd-goto"></span></p>
+      <p class="cd-intro" id="cd-intro"></p>
+      <p class="flash" id="cd-restored" role="status" hidden>Your changes from before were kept in this browser. They are back.</p>
+      <p class="example-note" id="cd-example" hidden>This is an example with a made-up contract. Nothing you do here changes the demo.</p>
+      <div class="cd-version" id="cd-version" hidden>
+        <div class="form-field">
+          <label for="cd-version-source">What changed the contract?<span class="star" aria-hidden="true"> *</span></label>
+          <input type="text" id="cd-version-source" maxlength="120" aria-required="true" aria-describedby="cd-version-problem">
+        </div>
+        <div class="form-field">
+          <label for="cd-version-date">Starts on<span class="star" aria-hidden="true"> *</span></label>
+          <input type="date" id="cd-version-date" aria-required="true" aria-describedby="cd-version-problem">
+        </div>
+        <p class="field-problem" id="cd-version-problem" role="alert" hidden></p>
+      </div>
+      <section class="cd-unplaced" id="cd-unplaced" aria-labelledby="cd-unplaced-heading" hidden>
+        <h3 id="cd-unplaced-heading" tabindex="-1">The page could not place these</h3>
+        <p id="cd-unplaced-intro"></p>
+        <ul class="plain-list" id="cd-unplaced-list"></ul>
+      </section>
+      <div class="cd-notes" id="cd-notes" hidden>
+        <section class="cd-note" id="cd-answer-problems" hidden>
+          <h3>What was wrong with the AI's answer</h3>
+          <ul class="plain-list" id="cd-answer-problems-body"></ul>
+        </section>
+        <section class="cd-note" id="cd-differences" hidden>
+          <h3>Different from your settings</h3>
+          <div id="cd-differences-body"></div>
+        </section>
+        <section class="cd-note" id="cd-carry" hidden>
+          <h3>Unused CIP hours</h3>
+          <p id="cd-carry-body"></p>
+        </section>
+        <section class="cd-note" id="cd-skipped" hidden>
+          <h3>Sections the AI did not use</h3>
+          <p id="cd-skipped-body"></p>
+        </section>
+        <section class="cd-note" id="cd-questions" hidden>
+          <h3>Questions from the AI</h3>
+          <ul class="plain-list" id="cd-questions-body"></ul>
+        </section>
+      </div>
+      <p class="cd-words-toggle"><input type="checkbox" id="cd-words"> <label for="cd-words">Show the search words, used for the hints while a lead types</label></p>
+      <div class="cd-columns" aria-hidden="true"><span></span><span>What the item says</span><span>What the contract says</span><span>Quote check</span></div>
+      <div class="cd-groups" id="cd-groups"></div>
+      <section class="cd-approve" aria-labelledby="cd-approve-heading">
+        <div class="cd-approve-text">
+          <h3 id="cd-approve-heading">Approve version</h3>
+          <p id="cd-approve-text"></p>
+        </div>
+        <div class="cd-approve-buttons">
+          <button type="button" class="button button-outline" id="cd-save">Save as a draft</button>
+          <button type="button" class="button button-primary" id="cd-approve">Approve version</button>
+        </div>
+      </section>
+      <p class="cd-stop" id="cd-problem" role="alert" tabindex="-1" hidden></p>
+      <p class="flash" id="cd-done" role="status" hidden><span id="cd-done-text"></span> <a href="#/review" id="cd-done-link" hidden>Go to Review</a></p>
+    </section>
+
+    <section class="screen contract-settings" id="screen-contract-settings" aria-labelledby="settings-heading" hidden>
+      <p class="back"><a href="#/contract" id="settings-back">Contract</a></p>
+      <h2 class="review-title" id="settings-heading" tabindex="-1">Settings</h2>
+      <p class="settings-intro">Each change is saved when you leave the field.</p>
+      <p class="flash" id="settings-flash" role="status" hidden></p>
+      <section class="settings-section" aria-labelledby="settings-contract-heading">
+        <h3 id="settings-contract-heading">The contract</h3>
+        <div class="settings-grid">
+          <div class="form-field">
+            <label for="set-client">Customer<span class="star" aria-hidden="true"> *</span></label>
+            <input type="text" id="set-client" maxlength="80" aria-required="true" aria-describedby="set-client-problem">
+            <p class="field-problem" id="set-client-problem" role="alert" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="set-provider">Your company<span class="star" aria-hidden="true"> *</span></label>
+            <input type="text" id="set-provider" maxlength="80" aria-required="true" aria-describedby="set-provider-problem">
+            <p class="field-problem" id="set-provider-problem" role="alert" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="set-start">Contract start date<span class="star" aria-hidden="true"> *</span></label>
+            <input type="date" id="set-start" aria-required="true" aria-describedby="set-start-problem">
+            <p class="field-problem" id="set-start-problem" role="alert" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="set-term">Contract length<span class="star" aria-hidden="true"> *</span></label>
+            <select id="set-term" aria-required="true" aria-describedby="set-term-hint set-term-problem"></select>
+            <p class="hint" id="set-term-hint">Make it longer if the contract is extended.</p>
+            <p class="field-problem" id="set-term-problem" role="alert" hidden></p>
+          </div>
+          <div class="form-field">
+            <span class="field-label" id="set-allowance-label">CIP hours in the contract</span>
+            <div class="settings-rate">
+              <input type="text" id="set-allowance" inputmode="decimal" aria-label="CIP hours in the contract" aria-describedby="set-allowance-hint set-allowance-effect set-allowance-problem">
+              <select id="set-allowance-per" aria-label="CIP hours per" aria-describedby="set-allowance-effect set-allowance-problem"></select>
+            </div>
+            <p class="hint" id="set-allowance-hint">0 if the contract has none.</p>
+            <p class="settings-effect" id="set-allowance-effect" aria-live="polite" hidden></p>
+            <p class="field-problem" id="set-allowance-problem" role="alert" hidden></p>
+          </div>
+          <div class="form-field" id="set-carry-field">
+            <label for="set-carry">Do unused CIP hours carry over?</label>
+            <select id="set-carry" aria-describedby="set-carry-hint set-carry-note set-allowance-effect set-carry-problem"></select>
+            <p class="hint" id="set-carry-hint">Choose what the contract says.</p>
+            <p class="hint" id="set-carry-note" aria-live="polite" hidden></p>
+            <p class="field-problem" id="set-carry-problem" role="alert" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="set-rate">Reference rate for one hour</label>
+            <div class="settings-rate">
+              <input type="text" id="set-rate" inputmode="decimal" aria-describedby="set-rate-hint set-rate-problem">
+              <select id="set-currency" aria-label="Currency"></select>
+            </div>
+            <p class="hint" id="set-rate-hint">Used only to show an indicative value.</p>
+            <p class="field-problem" id="set-rate-problem" role="alert" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="set-project">Name for this ledger</label>
+            <input type="text" id="set-project" maxlength="80" aria-describedby="set-project-problem">
+            <p class="field-problem" id="set-project-problem" role="alert" hidden></p>
+          </div>
+        </div>
+      </section>
+      <section class="settings-section" aria-labelledby="settings-people-heading">
+        <h3 id="settings-people-heading">Who does what</h3>
+        <div id="set-reviewers"></div>
+        <div class="settings-grid">
+          <div class="form-field">
+            <label for="set-owner-name">Contract owner<span class="star" aria-hidden="true"> *</span></label>
+            <input type="text" id="set-owner-name" maxlength="80" aria-required="true" aria-describedby="set-owner-hint set-owner-problem">
+            <p class="hint" id="set-owner-hint">Approves the contract list and changes these settings.</p>
+          </div>
+          <div class="form-field">
+            <label for="set-owner-role">Role</label>
+            <input type="text" id="set-owner-role" maxlength="80" aria-describedby="set-owner-problem">
+          </div>
+        </div>
+        <p class="field-problem" id="set-owner-problem" role="alert" hidden></p>
+        <div class="contract-box settings-ask" id="set-owner-ask" hidden>
+          <p id="set-owner-ask-text"></p>
+          <p class="contract-box-buttons">
+            <button type="button" class="button button-primary" id="set-owner-yes">Yes, change it</button>
+            <button type="button" class="button button-outline" id="set-owner-no">Keep it as it was</button>
+          </p>
+        </div>
+        <p class="settings-add"><button type="button" class="link-button link-left" id="set-add-reviewer" aria-expanded="false" aria-controls="set-new-reviewer-row">Add another reviewer</button></p>
+        <div class="settings-new-row" id="set-new-reviewer-row" hidden>
+          <label for="set-new-reviewer">Name of the new reviewer</label>
+          <div class="settings-new-line">
+            <input type="text" id="set-new-reviewer" maxlength="80">
+            <button type="button" class="button button-outline" id="set-new-reviewer-add">Add</button>
+          </div>
+          <p class="field-problem" id="set-new-reviewer-problem" role="alert" hidden></p>
+        </div>
+      </section>
+      <section class="settings-section" aria-labelledby="settings-teams-heading">
+        <h3 id="settings-teams-heading">Teams that log hours</h3>
+        <p>A team with hours in the ledger stays in the list.</p>
+        <ul class="settings-teams" id="set-teams"></ul>
+        <div class="settings-new-row">
+          <label for="set-new-team">New team</label>
+          <div class="settings-new-line">
+            <input type="text" id="set-new-team" maxlength="80" aria-describedby="set-team-problem">
+            <button type="button" class="button button-outline" id="set-add-team">Add team</button>
+          </div>
+          <p class="field-problem" id="set-team-problem" role="alert" hidden></p>
+        </div>
+      </section>
+      <p class="small-text quiet settings-logos">Logos are changed with "Change logos" at the top of the page.</p>
+    </section>
+
+    <section class="screen data" id="screen-data" aria-labelledby="data-heading" hidden>
+      <div class="data-top">
+        <div class="data-top-text">
+          <h2 class="data-title" id="data-heading" tabindex="-1">Data</h2>
+          <p class="data-backup-line"><strong id="data-backup-lead"></strong> <span id="data-backup-rest"></span></p>
+          <p class="small-text quiet" id="data-backup-demo" hidden></p>
+        </div>
+        <div class="data-top-action">
+          <button type="button" class="button button-primary" id="data-export">Export a backup</button>
+          <p class="small-text" id="data-lead-text" hidden></p>
+        </div>
+      </div>
+      <p class="flash" id="data-flash" role="status" hidden></p>
+      <p class="flash" id="data-export-done" role="status" hidden></p>
+
+      <div class="data-layout">
+        <div class="data-main">
+          <section class="data-section" aria-labelledby="data-add-heading">
+            <h3 id="data-add-heading">Bring your teams' work together</h3>
+            <p id="data-add-text"></p>
+            <div class="data-drop" id="data-drop">
+              <div class="data-drop-contract"><span id="data-drop-ledger">Your ledger</span></div>
+              <div class="data-drop-beyond">
+                <button type="button" class="button button-primary" id="data-choose-files">Choose files</button>
+                <span id="data-drop-text">or drop them here</span>
+                <input type="file" id="data-files" accept=".json,application/json" multiple aria-label="Files from your leads" hidden>
+              </div>
+            </div>
+            <p class="data-note" id="data-add-note"></p>
+            <div class="data-examples" id="data-examples" hidden>
+              <p id="data-examples-text"></p>
+              <p><button type="button" class="button button-outline" id="data-try-examples">Check the example files</button></p>
+            </div>
+          </section>
+
+          <section class="data-section" aria-labelledby="data-csv-heading">
+            <h3 id="data-csv-heading">Download for Excel</h3>
+            <div class="csv-choices">
+              <div class="field">
+                <label for="csv-what">What to download</label>
+                <select id="csv-what">
+                  <option value="activities">Activities</option>
+                  <option value="effortLines">Effort lines</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="csv-audience">Who it is for</label>
+                <select id="csv-audience">
+                  <option value="internal">Our team (everything)</option>
+                  <option value="customer">The customer (extra work only, no names)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="csv-format">Your Excel</label>
+                <select id="csv-format">
+                  <option value="semicolon">Excel in Brazil and most of Europe</option>
+                  <option value="comma">Excel in India, the UK and the US</option>
+                </select>
+              </div>
+              <div class="csv-go">
+                <button type="button" class="button button-outline" id="csv-download">Download</button>
+              </div>
+            </div>
+            <p class="flash" id="csv-done" role="status" hidden></p>
+          </section>
+
+          <section class="data-section" id="data-replace-section" aria-labelledby="data-replace-heading">
+            <h3 id="data-replace-heading">Replace or erase</h3>
+            <p class="data-buttons">
+              <button type="button" class="button button-outline" id="data-choose-replace">Open another ledger instead</button>
+              <input type="file" id="data-replace-file" accept=".json,application/json" aria-label="Ledger file to open instead of this one" hidden>
+              <button type="button" class="button button-outline" id="data-erase-open" aria-expanded="false" aria-controls="data-erase-box">Erase this ledger</button>
+            </p>
+            <p class="field-problem" id="data-replace-problem" role="alert" hidden></p>
+            <div class="data-confirm" id="data-replace" hidden>
+              <p class="small-text quiet" id="data-replace-name"></p>
+              <p class="data-confirm-lead" id="data-replace-lose" tabindex="-1"></p>
+              <p id="data-replace-gets"></p>
+              <p id="data-replace-other" hidden></p>
+              <p><button type="button" class="button button-outline" id="data-replace-export">Export a backup first</button></p>
+              <p class="check-field"><input type="checkbox" id="data-replace-yes"> <label for="data-replace-yes">Yes, replace this ledger with the file</label></p>
+              <p class="data-buttons">
+                <button type="button" class="button button-primary" id="data-replace-go">Open this ledger instead</button>
+                <button type="button" class="button button-outline" id="data-replace-cancel">Cancel</button>
+              </p>
+            </div>
+            <div class="data-confirm" id="data-erase-box" hidden>
+              <p><strong class="data-confirm-lead" id="data-erase-count" tabindex="-1"></strong> <span id="data-erase-export-text">Export a backup first if you may need them.</span></p>
+              <div class="field">
+                <label for="data-erase-name" id="data-erase-label">Type the ledger's name to erase it:</label>
+                <input type="text" id="data-erase-name" autocomplete="off">
+              </div>
+              <p class="field-problem" id="data-erase-problem" role="alert" hidden></p>
+              <p class="data-buttons">
+                <button type="button" class="button button-outline" id="data-erase-export">Export a backup</button>
+                <button type="button" class="button button-primary" id="data-erase">Erase it</button>
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <aside class="data-aside" aria-labelledby="data-team-heading">
+          <h3 id="data-team-heading">Working as a team</h3>
+          <ol class="team-steps" id="data-team-steps"></ol>
+          <p class="small-text" id="data-team-storage"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen check" id="screen-check" aria-labelledby="check-heading" hidden>
+      <p class="back"><a href="#/data" id="check-back">Data</a></p>
+      <h2 class="data-title" id="check-heading" tabindex="-1">Check before you add</h2>
+      <p class="check-overview" id="check-overview"><strong id="check-overview-lead"></strong> <span id="check-overview-rest"></span></p>
+
+      <table class="check-table">
+        <caption class="visually-hidden">Files</caption>
+        <thead>
+          <tr>
+            <th scope="col">File</th>
+            <th scope="col" class="num">New activities</th>
+            <th scope="col" class="num">Hours</th>
+            <th scope="col" class="num">Drafts</th>
+            <th scope="col">Result</th>
+          </tr>
+        </thead>
+        <tbody id="check-file-rows"></tbody>
+      </table>
+
+      <section class="check-section" id="check-attention" aria-labelledby="check-attention-heading" hidden>
+        <h3 id="check-attention-heading">Needs your attention</h3>
+        <ul class="check-list" id="check-attention-list"></ul>
+      </section>
+
+      <section class="check-section" id="check-new" aria-labelledby="check-new-heading" hidden>
+        <h3 id="check-new-heading">New work, waiting for your review</h3>
+        <ul class="check-list" id="check-new-list"></ul>
+        <p class="check-quiet" id="check-drafts" hidden></p>
+      </section>
+
+      <section class="check-section" id="check-decisions" aria-labelledby="check-decisions-heading" hidden>
+        <h3 id="check-decisions-heading">Decisions in the files</h3>
+        <ul class="check-list" id="check-decisions-list"></ul>
+      </section>
+
+      <section class="check-section" id="check-totals" aria-labelledby="check-totals-heading" hidden>
+        <h3 id="check-totals-heading">Your totals</h3>
+        <div class="check-totals" id="check-totals-rows"></div>
+        <p class="check-quiet" id="check-totals-note" hidden></p>
+      </section>
+
+      <section class="check-section check-actions" aria-label="Add this work to my ledger">
+        <p class="check-field" id="check-keep-field"><input type="checkbox" id="check-keep-backup" checked> <label for="check-keep-backup">Download a backup of my ledger first</label></p>
+        <p class="field-problem" id="check-problem" role="alert" hidden></p>
+        <p class="data-buttons">
+          <button type="button" class="button button-primary button-large" id="check-add">Add this work to my ledger</button>
+          <button type="button" class="button button-outline button-large" id="check-cancel">Cancel</button>
+        </p>
+      </section>
+    </section>
+
+    <section class="screen reports" id="screen-reports" aria-labelledby="reports-heading" hidden>
+      <div class="reports-layout">
+        <div class="reports-choose" id="reports-choose">
+          <h2 class="reports-heading" id="reports-heading" tabindex="-1">Reports</h2>
+          <nav class="report-kinds" id="report-kinds" aria-label="Reports"></nav>
+          <div class="field report-kind-field">
+            <label for="report-kind-select">Report</label>
+            <select id="report-kind-select"></select>
+          </div>
+          <div class="field" id="report-period-field">
+            <label for="report-period" id="report-period-label">Month</label>
+            <select id="report-period"></select>
+          </div>
+          <fieldset class="report-who" id="report-who">
+            <legend>Who is it for?</legend>
+            <label class="report-radio" for="report-aud-internal"><input type="radio" name="report-audience" id="report-aud-internal" value="internal"> <span>Our team</span></label>
+            <label class="report-radio" for="report-aud-customer"><input type="radio" name="report-audience" id="report-aud-customer" value="customer"> <span>The customer</span></label>
+          </fieldset>
+          <p class="report-note" id="report-customer-note" hidden></p>
+          <p class="report-note" id="report-names-note" hidden></p>
+          <label class="report-radio report-value" id="report-value-field" for="report-value" hidden><input type="checkbox" id="report-value"> <span>Show the reference value</span></label>
+          <div class="report-actions" id="report-actions">
+            <button type="button" class="button button-primary" id="report-print">Print or save as PDF</button>
+            <button type="button" class="button" id="report-excel">Download for Excel</button>
+            <p class="report-note" id="report-excel-note"></p>
+            <button type="button" class="link-button" id="report-copy">Copy as text</button>
+            <p class="report-done" id="report-done" role="status"></p>
+            <div class="field" id="report-copy-field" hidden>
+              <label for="report-copy-box">The report as text</label>
+              <textarea id="report-copy-box" rows="8" readonly></textarea>
+            </div>
+          </div>
+        </div>
+        <article class="report" id="report" aria-label="The report"></article>
+      </div>
+    </section>
+
+  </main>
+
+  <p class="visually-hidden" id="announcer" role="status" aria-live="polite"></p>
+
+  <section class="maker" id="maker" aria-labelledby="maker-heading" hidden>
+    <h2 id="maker-heading">Built by Dhruva Rajagopal</h2>
+    <div class="maker-sides">
+      <div class="maker-in">
+        <h3>In the contract</h3>
+        <div class="maker-text">
+          <p class="maker-lead">Engineering and Service Delivery Leader, 16 years' experience</p>
+          <p>Leads a global team of 140+ across engineering and operations. Has spent years helping delivery teams record their work and show its value.</p>
+        </div>
+      </div>
+      <div class="maker-beyond">
+        <h3>Beyond the contract</h3>
+        <div class="maker-text">
+          <p class="maker-lead">Built Scope Ledger so those hours finally go on record.</p>
+          <p>Designed and built with AI pair-programming. The test results are public. The code is private: ask me if you would like to see it.</p>
+          <p class="maker-links"><a class="maker-link maker-link-main" href="https://www.linkedin.com/in/dhruva900/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a> <a class="maker-link" href="https://github.com/dhruva-rajagopal" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a> <a class="maker-link" href="https://github.com/dhruva-rajagopal/dhruva-rajagopal.github.io/blob/main/scope-ledger/eval-results.md" target="_blank" rel="noopener noreferrer">See the test results<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="status-bar" id="status-bar" hidden>
+    <p class="status-person"><span id="viewing-as"></span> <button type="button" class="link-button" id="open-person">Switch person</button></p>
+    <p class="status-backup" id="backup-reminder" hidden><span id="backup-reminder-text"></span> <a href="#/data" id="backup-reminder-link">Export a backup</a></p>
+    <p class="status-save" id="save-state" role="status"></p>
+  </footer>
+  <p class="page-updated" id="visits-note" hidden></p>
+  <div class="page-foot">
+    <p class="page-author" id="page-author" hidden>Built by Dhruva Rajagopal <a href="https://www.linkedin.com/in/dhruva900/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a> <a href="https://github.com/dhruva-rajagopal" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    <p class="page-updated" id="page-updated" hidden></p>
+  </div>
+
+</div>
+
+<dialog class="dialog dialog-person" id="dialog-person" aria-labelledby="person-heading">
+  <h2 id="person-heading">Switch person</h2>
+  <div class="field">
+    <label for="person-choice">Who is viewing</label>
+    <select id="person-choice"></select>
+  </div>
+  <div class="field" id="person-name-field" hidden>
+    <label for="person-name">Lead's name</label>
+    <input type="text" id="person-name" autocomplete="off" maxlength="80">
+  </div>
+  <p class="field-problem" id="person-problem" role="alert" hidden></p>
+  <p class="quiet" id="roles-line"></p>
+  <div class="dialog-buttons">
+    <button type="button" class="button button-primary" id="person-switch">Switch</button>
+    <button type="button" class="button button-outline" id="person-cancel">Cancel</button>
+  </div>
+</dialog>
+
+<dialog class="dialog dialog-logos" id="dialog-logos" aria-labelledby="logos-heading">
+  <h2 id="logos-heading">Change logos</h2>
+  <div class="logo-row">
+    <p><strong>Customer</strong><br><span id="logos-client-name"></span></p>
+    <p class="logo-buttons">
+      <button type="button" class="button button-primary button-small" id="logo-choose-client">Choose a picture</button>
+      <button type="button" class="button button-small" id="logo-remove-client">Remove</button>
+    </p>
+    <input type="file" id="logo-file-client" accept="image/png,image/jpeg,image/webp" aria-label="Picture file for the customer logo" hidden>
+  </div>
+  <div class="logo-row">
+    <p><strong>Service provider</strong><br><span id="logos-provider-name"></span></p>
+    <p class="logo-buttons">
+      <button type="button" class="button button-primary button-small" id="logo-choose-provider">Choose a picture</button>
+      <button type="button" class="button button-small" id="logo-remove-provider">Remove</button>
+    </p>
+    <input type="file" id="logo-file-provider" accept="image/png,image/jpeg,image/webp" aria-label="Picture file for the service provider logo" hidden>
+  </div>
+  <p class="logo-message" id="logos-message" role="status"></p>
+  <p class="small-text" id="logos-note"></p>
+  <p class="small-text" id="logos-demo-note"></p>
+  <p><button type="button" class="button button-outline" id="logos-close">Close</button></p>
+</dialog>
+
+<dialog class="dialog dialog-contract" id="dialog-contract" aria-labelledby="cv-heading">
+  <div class="cv">
+    <div class="cv-head">
+      <div>
+        <h2 id="cv-heading">Contract view</h2>
+        <p class="cv-dates" id="cv-dates"></p>
+      </div>
+      <button type="button" class="button button-outline" id="cv-close">Close</button>
+    </div>
+    <div class="cv-years" id="cv-years"></div>
+    <div class="cv-chart-row">
+      <div class="cv-chart-block">
+        <div class="cv-chart-head">
+          <h3 id="cv-months-heading"></h3>
+          <button type="button" class="link-button" id="cv-toggle-table">Show as a table</button>
+        </div>
+        <div class="cv-chart-scroll" id="cv-chart-wrap">
+          <div class="cv-chart" id="cv-chart"></div>
+        </div>
+        <p class="small-text cv-swipe" id="cv-swipe" hidden>Swipe the chart to see all months.</p>
+        <div class="cv-table-wrap" id="cv-table-wrap" hidden></div>
+        <div class="cv-legend" id="cv-legend"></div>
+      </div>
+      <div class="cv-month" id="cv-month" aria-live="polite"></div>
+    </div>
+    <div class="cv-bottom">
+      <div class="cv-where">
+        <h3 id="cv-where-heading"></h3>
+        <div id="cv-where"></div>
+      </div>
+      <div class="cv-words">
+        <h3 id="cv-words-heading"></h3>
+        <div id="cv-words"></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dialog dialog-video" id="dialog-video" aria-labelledby="video-heading">
+  <div class="video-head">
+    <h2 id="video-heading"></h2>
+    <button type="button" class="button button-outline" id="video-close">Close</button>
+  </div>
+  <video id="demo-video" controls playsinline preload="none" width="1280" height="720" aria-describedby="video-note"></video>
+  <p class="quiet" id="video-note"></p>
+  <p class="field-problem" id="video-problem" role="alert" hidden></p>
+  <details>
+    <summary id="video-words-heading"></summary>
+    <ol class="video-words" id="video-words"></ol>
+  </details>
+</dialog>
+
+<dialog class="dialog dialog-join" id="dialog-join" aria-labelledby="join-heading">
+  <div class="join">
+    <div>
+      <h2 id="join-heading"></h2>
+      <p id="join-activity"></p>
+    </div>
+    <div class="join-teams" id="join-teams"></div>
+    <div class="join-lines">
+      <div class="join-head" aria-hidden="true">
+        <span>Date<span class="star"> *</span></span>
+        <span>Phase<span class="star"> *</span></span>
+        <span>People<span class="star"> *</span></span>
+        <span>Hours each<span class="star"> *</span></span>
+        <span></span>
+      </div>
+      <div id="join-rows"></div>
+    </div>
+    <p><button type="button" class="link-button link-left" id="join-add-line">Add another line</button></p>
+    <p class="join-sum" id="join-sum"></p>
+    <p class="form-alert" id="join-problem" role="alert" hidden></p>
+    <div class="dialog-buttons">
+      <button type="button" class="button button-primary" id="join-save">Add these hours</button>
+      <button type="button" class="button button-outline" id="join-cancel">Cancel</button>
+    </div>
+  </div>
+</dialog>
+
+<template id="line-template">
+  <div class="line-row">
+    <div class="line-cell line-cell-team" data-field="line-team-cell" hidden>
+      <span class="line-label" aria-hidden="true">Team</span>
+      <select data-field="line-team" aria-label="Team"></select>
+    </div>
+    <div class="line-cell line-cell-date">
+      <span class="line-label" aria-hidden="true">Date<span class="star"> *</span></span>
+      <input type="date" data-field="line-date" aria-label="Date" aria-required="true">
+    </div>
+    <div class="line-cell line-cell-phase">
+      <span class="line-label" aria-hidden="true">Phase<span class="star"> *</span></span>
+      <select data-field="line-phase" aria-label="Phase" aria-required="true"></select>
+    </div>
+    <div class="line-cell">
+      <span class="line-label" aria-hidden="true">People<span class="star"> *</span></span>
+      <input type="number" data-field="line-people" min="1" max="200" step="1" inputmode="numeric" aria-label="People" aria-required="true">
+    </div>
+    <div class="line-cell">
+      <span class="line-label" aria-hidden="true">Hours each<span class="star"> *</span></span>
+      <input type="number" data-field="line-hours-each" min="0.25" max="24" step="0.25" inputmode="decimal" aria-label="Hours each" aria-required="true">
+    </div>
+    <strong class="line-hours" data-field="line-hours"></strong>
+    <button type="button" class="link-button line-remove" data-field="line-remove">Remove</button>
+    <div class="line-extra">
+      <button type="button" class="link-button link-left line-add-note" data-field="line-add-note">Add a note</button>
+      <input type="text" data-field="line-note" maxlength="200" aria-label="Note" hidden>
+      <p class="line-flag" data-field="line-duplicate" hidden>Possible duplicate: another line has the same team, phase and date.</p>
+      <p class="field-problem" data-field="line-problem" hidden></p>
+    </div>
+  </div>
+</template>
+
+<template id="ai-choice-template">
+  <p class="ai-choice"><input type="checkbox" data-field="ai-choice" aria-label="Check this activity"> <span data-field="ai-choice-text"></span></p>
+</template>
+
+<template id="ai-prompt-template">
+  <div class="ai-prompt">
+    <h3 class="ai-prompt-heading" data-field="prompt-heading" hidden></h3>
+    <section class="check-step">
+      <span class="step-number" aria-hidden="true">2</span>
+      <div class="step-body">
+        <h3>Copy the prompt and paste it into your company's AI</h3>
+        <pre class="prompt-box" data-field="prompt-text" tabindex="0" role="region" aria-label="The prompt"></pre>
+        <p class="prompt-actions">
+          <button type="button" class="button button-primary" data-field="prompt-copy">Copy prompt</button>
+          <span class="prompt-names">Names this page knows are hidden. Check the text for names before you paste it, and follow your company's rules on AI tools.</span>
+        </p>
+        <p class="small-text" data-field="prompt-copied" role="status" hidden></p>
+      </div>
+    </section>
+    <section class="check-step">
+      <span class="step-number" aria-hidden="true">3</span>
+      <div class="step-body">
+        <h3>Paste the AI's answer here</h3>
+        <textarea class="answer-box" data-field="answer" rows="6" aria-label="The AI's answer"></textarea>
+        <p class="answer-actions">
+          <button type="button" class="button button-outline" data-field="answer-check">Check the answer</button>
+          <button type="button" class="link-button link-left" data-field="answer-made-up" hidden>Use a made-up AI answer</button>
+        </p>
+        <p class="small-text quiet" data-field="answer-made-up-note" hidden>Demo only: fills the box with a made-up answer, so you can see a check without an AI.</p>
+        <p class="field-problem" data-field="answer-problem" role="alert" hidden></p>
+      </div>
+    </section>
+    <section class="ai-results" data-field="results" hidden>
+      <h3 data-field="results-heading" tabindex="-1"></h3>
+      <div data-field="results-body"></div>
+    </section>
+  </div>
+</template>
+
+<template id="line-removed-template">
+  <div class="line-removed">
+    <p data-field="removed-text">Line removed. It no longer counts.</p>
+    <button type="button" class="link-button" data-field="removed-undo">Undo</button>
+  </div>
+</template>
+
+<template id="evidence-template">
+  <div class="evidence-row">
+    <div>
+      <span class="line-label evidence-label" aria-hidden="true">Type of evidence</span>
+      <select data-field="evidence-type" aria-label="Type of evidence"></select>
+    </div>
+    <div>
+      <span class="line-label evidence-label" aria-hidden="true">Link or file name</span>
+      <input type="text" data-field="evidence-reference" maxlength="300" aria-label="Link or file name">
+    </div>
+    <div>
+      <span class="line-label evidence-label" aria-hidden="true">Note</span>
+      <input type="text" data-field="evidence-note" maxlength="200" aria-label="Note">
+    </div>
+    <button type="button" class="link-button" data-field="evidence-remove">Remove</button>
+    <p class="field-problem evidence-problem" data-field="evidence-problem" hidden></p>
+  </div>
+</template>
+
+<template id="impact-template">
+  <div class="impact-row">
+    <input type="text" data-field="impact-story" maxlength="120" aria-label="Story">
+    <input type="text" data-field="impact-points" inputmode="decimal" aria-label="Points">
+    <button type="button" class="link-button" data-field="impact-remove">Remove</button>
+  </div>
+</template>
+
+<template id="cd-item-template">
+  <div class="cd-row">
+    <span class="cd-id" data-field="id"></span>
+    <div class="cd-item">
+      <textarea class="cd-text" data-field="text" rows="2" maxlength="200" aria-label="What the item says"></textarea>
+      <div class="cd-unit-fields" data-field="unit-fields" hidden>
+        <div class="cd-small"><span class="line-label" aria-hidden="true">One unit is</span><input type="text" data-field="unit" maxlength="80" aria-label="One unit is"></div>
+        <div class="cd-small"><span class="line-label" aria-hidden="true">Volume</span><input type="text" data-field="volume" inputmode="decimal" aria-label="Volume"></div>
+        <div class="cd-small"><span class="line-label" aria-hidden="true">Per</span><select data-field="per" aria-label="Per"></select></div>
+        <div class="cd-small"><span class="line-label" aria-hidden="true">Band, %</span><input type="text" data-field="band" inputmode="decimal" aria-label="Band, %"></div>
+        <div class="cd-small"><span class="line-label" aria-hidden="true">Checked</span><select data-field="trueUp" aria-label="Checked"></select></div>
+      </div>
+      <div class="cd-words" data-field="words-field"><span class="line-label" aria-hidden="true">Search words</span><input type="text" data-field="keywords" aria-label="Search words"></div>
+      <ul class="cd-problems" data-field="problems"></ul>
+    </div>
+    <div class="cd-source">
+      <div data-field="source-show">
+        <p class="cd-ref" data-field="ref-text"></p>
+        <p class="cd-quote" data-field="quote-text"></p>
+        <button type="button" class="link-button link-left cd-small-link" data-field="change-quote">Change the quote</button>
+      </div>
+      <div class="cd-source-edit" data-field="source-edit" hidden>
+        <span class="line-label" aria-hidden="true">Where the contract says it</span>
+        <input type="text" data-field="ref" maxlength="80" aria-label="Where the contract says it">
+        <span class="line-label" aria-hidden="true">The words, copied from the contract</span>
+        <textarea data-field="quote" rows="3" aria-label="The words, copied from the contract"></textarea>
+        <button type="button" class="button button-outline button-small" data-field="done-quote">Done</button>
+      </div>
+      <p class="cd-no-quote" data-field="no-quote" hidden><span>No quote</span> <button type="button" class="link-button cd-small-link" data-field="add-quote">Add a quote</button></p>
+    </div>
+    <div class="cd-check">
+      <p class="cd-check-state" data-field="check-state"></p>
+      <button type="button" class="button button-outline button-small" data-field="compared" hidden>I compared it</button>
+      <button type="button" class="link-button link-left cd-small-link" data-field="remove">Remove</button>
+    </div>
+  </div>
+</template>
+
+<template id="cd-removed-template">
+  <div class="cd-row cd-row-removed">
+    <span class="cd-id" data-field="id"></span>
+    <p data-field="text"></p>
+    <button type="button" class="link-button link-left" data-field="undo">Undo</button>
+  </div>
+</template>
+
+<template id="set-reviewer-template">
+  <div class="settings-grid set-reviewer">
+    <div class="form-field">
+      <span class="field-label" aria-hidden="true"><span data-field="name-label">Reviews and approves work</span><span class="star"> *</span></span>
+      <input type="text" data-field="name" maxlength="80" aria-label="Reviews and approves work" aria-required="true">
+      <p class="hint">Can edit any activity before deciding.</p>
+    </div>
+    <div class="form-field">
+      <span class="field-label" aria-hidden="true">Role</span>
+      <input type="text" data-field="role" maxlength="80" aria-label="Role">
+    </div>
+    <div class="form-field">
+      <span class="field-label" aria-hidden="true">Also logs hours for</span>
+      <select data-field="team" aria-label="Also logs hours for"></select>
+    </div>
+    <p class="set-reviewer-remove"><button type="button" class="link-button link-left" data-field="remove">Remove</button></p>
+    <p class="field-problem set-reviewer-problem" data-field="problem" role="alert" hidden></p>
+    <div class="contract-box settings-ask set-reviewer-ask" data-field="same-ask" hidden>
+      <p data-field="same-text"></p>
+      <p class="set-reviewer-ask-buttons"><button type="button" class="button button-primary" data-field="same-yes"></button> <button type="button" class="button button-outline" data-field="same-no"></button></p>
+    </div>
+  </div>
+</template>
+
+<noscript><p class="noscript">Scope Ledger needs JavaScript to run.</p></noscript>
+</body>
+</html>

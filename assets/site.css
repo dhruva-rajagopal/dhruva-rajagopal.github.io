@@ -4,7 +4,7 @@ body { min-height: 100vh; padding: 48px 24px; font: 600 18px/1.5 'Red Hat Displa
 main, footer { max-width: 1040px; margin: 0 auto; }
 h1 { font-size: clamp(38px, 7vw, 60px); font-weight: 900; line-height: 1.05; letter-spacing: -.04em; color: #FFA24C; }
 .lead { max-width: 34em; margin: 12px 0 32px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; padding: 0; list-style: none; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 18px; padding: 0; list-style: none; }
 .cards li { display: flex; flex-direction: column; padding: 26px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 22px; background: rgba(24, 19, 56, .78); }
 h2 { font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
 .cards p { margin: 8px 0 20px; }
