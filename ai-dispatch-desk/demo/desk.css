@@ -79,3 +79,4 @@ footer a:hover { background: rgba(255, 255, 255, .12); }
   .clock { margin-left: -4px; margin-right: -4px; } .clock .hour { font-size: 14px; } .dot { font-size: 11px; }
   .events li { grid-template-columns: 66px 11px minmax(0, 1fr); gap: 8px; }
 }
+@media (max-width: 350px) { .big { font-size: 28px; } .middle .small, .middle span { font-size: 13px; } .clock .hour { font-size: 12px; } }
