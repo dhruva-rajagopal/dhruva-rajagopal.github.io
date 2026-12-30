@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Finance Planner: demo by Dhruva Rajagopal</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://dhruvarajagopal.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A demo of a private household finance planner, with a made-up family and made-up figures.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#072b2a"><link rel="stylesheet" href="app.css">
+</head><body>
+<div id="slim"><b>Finance Planner</b><span id="sl"></span></div>
+<div class="page"><div class="rings" aria-hidden="true"></div>
+<header class="hero" id="hero"><div class="in"><div><h1>Finance Planner</h1><p class="tag">Know what came in, what went out, and what is left.</p></div><div class="chips"><a href="../">All projects</a><span>Demo: made-up family and figures</span><span id="cp" hidden></span><span id="src">Opening your planner…</span></div><div class="mk" aria-hidden="true"><b>₹</b><b>R$</b></div></div></header>
+<main><div class="in ctl"><div class="seg" id="who" role="group" aria-label="Person"></div>
+<div class="seg" role="group" aria-label="Country"><button data-c="INR">₹ India</button><button data-c="BRL">R$ Brazil</button></div>
+<div class="bar"><button class="btn" id="bx">Excel</button><button class="btn" id="bv">Versions</button><button class="btn" id="bp">PDF</button></div></div>
+<div class="in"><div id="msg" role="status" hidden></div>
+<section class="card" id="start" hidden><div><h2 id="sh"></h2><p class="soft">Download the template, fill it in and upload it here. Or try the page first with an example.</p></div><div class="bar"><button class="btn" data-x="look">See the template</button><button class="btn" data-x="ex">Try an example</button><button class="btn hot" data-x="up">Upload Excel</button></div></section></div>
+<div id="body" hidden>
+<section class="band one"><div class="in"><div class="ghead"><h2 id="steps"></h2><div class="bar"><div class="seg" id="per" role="group" aria-label="Period"><button data-g="1">Month</button><button data-g="3">Quarter</button><button data-g="6">Half</button><button data-g="12">Year</button></div>
+<div class="step"><button class="btn" id="prev" aria-label="Earlier">‹</button><b id="label"></b><button class="btn" id="next" aria-label="Later">›</button></div></div></div><div class="chev" id="eq" aria-label="Summary"></div></div></section>
+<section class="band graph"><div class="in"><div class="ghead"><div><h2>Choose how you see it</h2><p class="sub">Move a bill, tick it, or change its amount. Every number follows.</p></div><div class="seg" role="group" aria-label="Graph"><button data-f="scale">Scale</button><button data-f="flow">Flow</button><button data-f="plan">12 months</button></div></div>
+<div class="g2"><div class="card view"><div id="pic"></div><p class="hint" id="hint"></p><p class="say" id="say" role="status"></p></div><div class="card"><div id="fst"></div><button class="btn small" id="all" hidden></button></div></div></div></section>
+<section class="band loan" id="loanband"><div class="in"><h2>The road to zero</h2><p class="sub">The box fills as you pay a loan back. Mark a payment as paid and watch it rise.</p><div class="lg" id="loans"></div></div></section>
+<section class="band mon"><div class="in"><h2 id="lt"></h2><p class="sub">Drag to turn it. Click a month to open it.</p><div id="hills"><canvas id="yc" tabindex="0" role="img"></canvas><div class="tip"><span id="ym"></span><b id="yv"></b></div></div><div class="keys"><span><i style="background:#1aa39d"></i>Came in</span><span><i style="background:#ff6a20"></i>Went out</span><span><i style="background:#F0B23E"></i>Left over</span><span><i style="background:#e0457b"></i>Short</span></div><div class="card" style="margin-top:22px"><h3 id="qt" style="margin-bottom:8px"></h3><div class="scroll"><table id="qtab"></table></div><p class="small soft" id="qn" hidden></p></div></div></section>
+<section class="band ppl" id="split" hidden><div class="in"><h2>Two people, one home</h2><p class="sub" id="pt"></p><div class="pg" id="ppl"></div></div></section>
+<section class="band end"><div class="in"><div><h2>Take it with you</h2><p class="sub">This period on one colourful page, ready to save as a PDF.</p></div><button class="btn hot" id="pdf">See the PDF page</button></div></section>
+</div>
+<div class="in foot"><section class="card" id="notes"><h2 style="margin-bottom:8px">Notes</h2><ul class="small soft" id="nl" style="margin:0;padding-left:20px"></ul></section>
+<p class="small soft">Built by Dhruva Rajagopal. Rupees and reais are never converted or added together. This is a demo: nothing you change is sent or stored, and a reload starts it again. The page counts visits, without cookies.</p></div></main></div>
+
+<div id="save" hidden><span id="sc"></span><button class="btn" id="undo">Undo</button><button class="btn hot" id="dosave"></button></div>
+<dialog id="dx" aria-label="Excel"><div class="h"><h2 id="xh"></h2><button class="btn" data-x="close">Close</button></div>
+<div class="upl"><h3>Upload</h3><div class="ug"><label>Whose figures<select id="xw"></select></label><label>Excel file<input type="file" id="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><button class="btn hot" id="go" type="button">Upload this file</button></div><p id="xs" role="status" hidden></p></div>
+<div class="bar" style="margin:14px 0 18px"><button class="btn" data-x="down">Download my Excel</button><button class="btn" data-x="tpl">Download empty template</button></div>
+<h3>How the Excel must look</h3><p class="small soft" style="margin:4px 0 10px">One sheet per country. One row per bill, two columns per month: the amount, then Paid or To pay. Leave a month empty if there is nothing to pay.</p>
+<div class="scroll"><table class="xl" id="xl"></table></div>
+<ul class="small" style="padding-left:20px"><li><b>Type</b> decides where the money shows: <span id="tl"></span>.</li><li>In the India sheet write rupees, in the Brazil sheet reais.</li><li>Cell D2 holds the cash in your bank on 1 January.</li><li>The other sheets hold your loans, older years, notes and the list of versions.</li></ul></dialog>
+<dialog id="dp" aria-label="PDF page"><div class="dt"><p class="small"><b>One page, A4.</b> In the next window, choose "Save as PDF".</p><div class="bar"><button class="btn hot" id="dopdf">Save as PDF</button><button class="btn" data-x="close">Close</button></div></div><div class="pw" id="pw"><div id="poster"></div></div></dialog>
+<dialog id="dv" aria-label="Versions"><div class="h"><h2 id="vh"></h2><button class="btn" data-x="close">Close</button></div><div id="vl"></div></dialog>
+<script src="app.js" type="module"></script></body></html>
