@@ -6,6 +6,8 @@ The one real place here is a seven-home apartment building in 3D. [Read how it w
 
 **Open the demos:** https://dhruva-rajagopal.github.io
 
+**Watch my video CV:** https://dhruva-rajagopal.github.io/video-cv/
+
 Want to see how one is built? Ask me on [LinkedIn](https://www.linkedin.com/in/dhruva900/).
 
 © 2026 Dhruva Rajagopal. All rights reserved.
